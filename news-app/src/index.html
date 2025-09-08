@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NewsHub - Latest News & Updates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Angular Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Styles */
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a5568;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: #667eea;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #667eea;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4rem 0;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Main Content */
+    .main-content {
+      background: white;
+      border-radius: 20px 20px 0 0;
+      margin-top: 2rem;
+      min-height: 100vh;
+      padding: 3rem 0;
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+      transition: opacity 0.3s ease;
+    }
+
+    .news-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .news-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .news-content {
+      padding: 1.5rem;
+    }
+
+    .news-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .news-excerpt {
+      color: #718096;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .news-date {
+      color: #a0aec0;
+      font-size: 0.9rem;
+    }
+
+    .read-more {
+      color: #667eea;
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .read-more:hover {
+      color: #5a67d8;
+    }
+
+    /* Featured Article */
+    .featured-article {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      padding: 3rem;
+      color: white;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-article::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: translate(50%, -50%);
+    }
+
+    .featured-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .featured-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .featured-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .featured-excerpt {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .featured-button {
+      background: white;
+      color: #667eea;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .featured-button:hover {
+      transform: translateX(5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e2e8f0;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-title {
+        font-size: 2rem;
+      }
+
+      .container {
+        padding: 0 15px;
+      }
+    }
+
+    /* Fade in animation */
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <nav class="nav">
+          <a href="#" class="logo">NewsHub</a>
+          <ul class="nav-links">
+            <li><a href="#" class="active" onclick="filterNews('all')">Home</a></li>
+            <li><a href="#" onclick="filterNews('Technology')">Technology</a></li>
+            <li><a href="#" onclick="filterNews('Business')">Business</a></li>
+            <li><a href="#" onclick="filterNews('Sports')">Sports</a></li>
+            <li><a href="#" onclick="filterNews('Entertainment')">Entertainment</a></li>
+            <li><a href="#" onclick="filterNews('Health')">Health</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Stay Informed, Stay Ahead</h1>
+        <p>Discover the latest news and trending stories from around the world, curated just for you.</p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+          <div class="spinner"></div>
+        </div>
+
+        <!-- News Content -->
+        <div id="news-content" style="display: none;">
+          <!-- Category Stats -->
+          <div class="category-stats fade-in" style="text-align: center; margin-bottom: 2rem;">
+            <p id="category-counter" style="color: #718096; font-size: 1.1rem;">
+              Showing all news articles
+            </p>
+          </div>
+
+          <!-- Featured Article -->
+          <article class="featured-article fade-in">
+            <div class="featured-content">
+              <span class="featured-badge">Featured Story</span>
+              <h2 class="featured-title">Revolutionary AI Technology Transforms Healthcare Industry</h2>
+              <p class="featured-excerpt">Breakthrough artificial intelligence systems are revolutionizing patient care and medical diagnosis, promising faster treatments and better outcomes for millions worldwide.</p>
+              <a href="#" class="featured-button">
+                Read Full Story
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- News Grid -->
+          <div id="news-grid" class="news-grid">
+            <!-- News articles will be inserted here by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Dummy news data
+    const newsData = [
+      // Technology News
+      {
+        id: 1,
+        title: "Revolutionary AI Technology Transforms Healthcare Industry",
+        excerpt: "Breakthrough artificial intelligence systems are revolutionizing patient care and medical diagnosis, promising faster treatments and better outcomes for millions worldwide.",
+        category: "Technology",
+        date: "2024-03-15",
+        image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=200&fit=crop"
+      },
+      {
+        id: 2,
+        title: "Quantum Computing Breakthrough: 1000-Qubit Processor Unveiled",
+        excerpt: "Scientists achieve major milestone in quantum computing with the world's first 1000-qubit processor, promising to solve complex problems in seconds.",
+        category: "Technology",
+        date: "2024-03-14",
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=200&fit=crop"
+      },
+      {
+        id: 3,
+        title: "5G Networks Reach Global Coverage Milestone",
+        excerpt: "Fifth-generation wireless technology now covers 80% of populated areas worldwide, enabling unprecedented connectivity and IoT applications.",
+        category: "Technology",
+        date: "2024-03-13",
+        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&h=200&fit=crop"
+      },
+      {
+        id: 4,
+        title: "Apple Unveils Revolutionary AR Glasses with Neural Interface",
+        excerpt: "The tech giant's latest innovation combines augmented reality with direct neural connectivity, changing how we interact with digital content.",
+        category: "Technology",
+        date: "2024-03-12",
+        image: "https://images.unsplash.com/photo-1592478411213-6153e4ebc696?w=400&h=200&fit=crop"
+      },
+
+      // Business News
+      {
+        id: 5,
+        title: "Global Economy Shows Strong Recovery Signs",
+        excerpt: "Economic indicators point to robust growth across major markets as inflation rates stabilize and employment reaches record highs.",
+        category: "Business",
+        date: "2024-03-13",
+        image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&h=200&fit=crop"
+      },
+      {
+        id: 6,
+        title: "Tesla Stock Surges After Record-Breaking Quarter",
+        excerpt: "Electric vehicle manufacturer reports unprecedented sales figures, driving stock prices to new all-time highs and boosting investor confidence.",
+        category: "Business",
+        date: "2024-03-12",
+        image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop"
+      },
+      {
+        id: 7,
+        title: "Major Merger Creates World's Largest Renewable Energy Company",
+        excerpt: "Two industry giants combine forces to accelerate global transition to clean energy, creating a $50 billion renewable energy powerhouse.",
+        category: "Business",
+        date: "2024-03-11",
+        image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=400&h=200&fit=crop"
+      },
+      {
+        id: 8,
+        title: "Cryptocurrency Market Stabilizes with New Regulations",
+        excerpt: "International regulatory framework brings stability to digital currencies, encouraging institutional investment and mainstream adoption.",
+        category: "Business",
+        date: "2024-03-10",
+        image: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=400&h=200&fit=crop"
+      },
+
+      // Sports News
+      {
+        id: 9,
+        title: "Olympic Games Break Viewership Records Worldwide",
+        excerpt: "The latest Olympic Games achieve unprecedented global viewership, with new sports and digital streaming platforms driving engagement.",
+        category: "Sports",
+        date: "2024-03-12",
+        image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=200&fit=crop"
+      },
+      {
+        id: 10,
+        title: "World Cup Final Draws Billion Viewers in Historic Match",
+        excerpt: "Football history is made as the championship game delivers the most-watched sporting event ever, with dramatic overtime victory.",
+        category: "Sports",
+        date: "2024-03-11",
+        image: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=400&h=200&fit=crop"
+      },
+      {
+        id: 11,
+        title: "Tennis Championship Sees Youngest Winner in History",
+        excerpt: "18-year-old phenom defeats defending champion in straight sets, becoming the youngest Grand Slam winner in tournament history.",
+        category: "Sports",
+        date: "2024-03-10",
+        image: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=400&h=200&fit=crop"
+      },
+      {
+        id: 12,
+        title: "Marathon World Record Shattered by 30 Seconds",
+        excerpt: "Kenyan runner breaks the long-standing marathon world record, completing the 26.2-mile course in an unprecedented time.",
+        category: "Sports",
+        date: "2024-03-09",
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop"
+      },
+
+      // Entertainment News
+      {
+        id: 13,
+        title: "Blockbuster Movie Breaks Opening Weekend Records",
+        excerpt: "The highly anticipated superhero film shatters box office records, earning over $300 million in its opening weekend worldwide.",
+        category: "Entertainment",
+        date: "2024-03-15",
+        image: "https://images.unsplash.com/photo-1489599328109-2b0deb95ca80?w=400&h=200&fit=crop"
+      },
+      {
+        id: 14,
+        title: "Grammy Awards Celebrate Diversity in Historic Ceremony",
+        excerpt: "This year's Grammy Awards showcase unprecedented diversity, with breakthrough artists from around the world taking home top honors.",
+        category: "Entertainment",
+        date: "2024-03-14",
+        image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=200&fit=crop"
+      },
+      {
+        id: 15,
+        title: "Streaming Wars Heat Up with New Platform Launch",
+        excerpt: "Tech giant enters the streaming market with exclusive content and competitive pricing, intensifying competition in entertainment industry.",
+        category: "Entertainment",
+        date: "2024-03-13",
+        image: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=400&h=200&fit=crop"
+      },
+      {
+        id: 16,
+        title: "Virtual Reality Concerts Draw Millions of Fans",
+        excerpt: "Popular artists embrace VR technology, performing to virtual audiences of millions in immersive digital concert experiences.",
+        category: "Entertainment",
+        date: "2024-03-12",
+        image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=200&fit=crop"
+      },
+
+      // Health News
+      {
+        id: 17,
+        title: "Medical Breakthrough: Gene Therapy Cures Rare Disease",
+        excerpt: "Revolutionary gene therapy treatment successfully cures patients with rare genetic disorders, offering hope to thousands worldwide.",
+        category: "Health",
+        date: "2024-03-10",
+        image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop"
+      },
+      {
+        id: 18,
+        title: "New Alzheimer's Drug Shows 70% Effectiveness Rate",
+        excerpt: "Clinical trials reveal promising results for new Alzheimer's treatment, showing significant improvement in memory and cognitive function.",
+        category: "Health",
+        date: "2024-03-09",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=200&fit=crop"
+      },
+      {
+        id: 19,
+        title: "Global Mental Health Initiative Launches Worldwide",
+        excerpt: "International coalition launches comprehensive mental health program, providing resources and support to communities globally.",
+        category: "Health",
+        date: "2024-03-08",
+        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&h=200&fit=crop"
+      },
+      {
+        id: 20,
+        title: "Robotic Surgery Achieves 99% Success Rate",
+        excerpt: "Advanced robotic surgical systems demonstrate unprecedented precision and success rates in complex medical procedures.",
+        category: "Health",
+        date: "2024-03-07",
+        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&h=200&fit=crop"
+      },
+
+      // Environment News
+      {
+        id: 21,
+        title: "Climate Summit Reaches Historic Agreement on Carbon Emissions",
+        excerpt: "World leaders unite to tackle climate change with unprecedented commitments to reduce global carbon footprint by 50% within the next decade.",
+        category: "Environment",
+        date: "2024-03-15",
+        image: "https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=400&h=200&fit=crop"
+      },
+      {
+        id: 22,
+        title: "Breakthrough in Renewable Energy Storage Technology",
+        excerpt: "New battery technology promises to solve energy storage challenges, making renewable energy more reliable and cost-effective.",
+        category: "Environment",
+        date: "2024-03-11",
+        image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&h=200&fit=crop"
+      },
+
+      // Science News
+      {
+        id: 23,
+        title: "Space Exploration Milestone: First Colony on Mars Established",
+        excerpt: "Scientists and astronauts successfully establish the first permanent human settlement on Mars, marking a new era in space exploration.",
+        category: "Science",
+        date: "2024-03-14",
+        image: "https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?w=400&h=200&fit=crop"
+      },
+      {
+        id: 24,
+        title: "CERN Discovers New Fundamental Particle",
+        excerpt: "Physicists at CERN announce the discovery of a new fundamental particle that could revolutionize our understanding of the universe.",
+        category: "Science",
+        date: "2024-03-08",
+        image: "https://images.unsplash.com/photo-1614728894747-a83421c3da14?w=400&h=200&fit=crop"
+      }
+    ];
+
+    // Current filter state
+    let currentFilter = 'all';
+
+    // Function to format date
+    function formatDate(dateString) {
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      return new Date(dateString).toLocaleDateString(undefined, options);
+    }
+
+    // Function to create news card HTML
+    function createNewsCard(article) {
+      return `
+        <article class="news-card fade-in" onclick="readArticle(${article.id})">
+          <div class="news-image">
+            <img src="${article.image}" alt="${article.title}" loading="lazy">
+            <span class="category-badge">${article.category}</span>
+          </div>
+          <div class="news-content">
+            <h3 class="news-title">${article.title}</h3>
+            <p class="news-excerpt">${article.excerpt}</p>
+            <div class="news-meta">
+              <span class="news-date">${formatDate(article.date)}</span>
+              <a href="#" class="read-more">
+                Read More
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Function to filter news by category
+    function filterNews(category) {
+      currentFilter = category;
+      
+      // Update active navigation
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Filter and render news
+      const filteredNews = category === 'all' ? newsData : newsData.filter(article => article.category === category);
+      const newsGrid = document.getElementById('news-grid');
+      
+      // Update counter
+      const counter = document.getElementById('category-counter');
+      const countText = category === 'all' 
+        ? `Showing all ${newsData.length} news articles`
+        : `Showing ${filteredNews.length} articles in ${category}`;
+      counter.textContent = countText;
+      
+      // Add fade out effect
+      newsGrid.style.opacity = '0';
+      
+      setTimeout(() => {
+        const newsHTML = filteredNews.map(article => createNewsCard(article)).join('');
+        newsGrid.innerHTML = newsHTML;
+        newsGrid.style.opacity = '1';
+        
+        // Update page title based on filter
+        const pageTitle = category === 'all' ? 'Latest News' : `${category} News`;
+        updateHeroSection(pageTitle, category);
+        
+        // Re-observe new cards for animation
+        document.querySelectorAll('.news-card').forEach(card => {
+          observer.observe(card);
+        });
+      }, 300);
+    }
+
+    // Function to update hero section based on category
+    function updateHeroSection(title, category) {
+      const heroTitle = document.querySelector('.hero h1');
+      const heroDescription = document.querySelector('.hero p');
+      
+      const descriptions = {
+        'all': 'Discover the latest news and trending stories from around the world, curated just for you.',
+        'Technology': 'Stay updated with the latest technological breakthroughs, innovations, and digital trends.',
+        'Business': 'Get insights into market trends, economic developments, and business strategies.',
+        'Sports': 'Follow the latest sports news, match results, and athletic achievements.',
+        'Entertainment': 'Discover what\'s happening in movies, music, celebrities, and pop culture.',
+        'Health': 'Learn about medical breakthroughs, health tips, and wellness innovations.'
+      };
+      
+      heroTitle.textContent = title === 'Latest News' ? 'Stay Informed, Stay Ahead' : title;
+      heroDescription.textContent = descriptions[category] || descriptions['all'];
+    }
+
+    // Function to render news articles
+    function renderNews() {
+      const newsGrid = document.getElementById('news-grid');
+      const filteredNews = currentFilter === 'all' ? newsData : newsData.filter(article => article.category === currentFilter);
+      const newsHTML = filteredNews.map(article => createNewsCard(article)).join('');
+      newsGrid.innerHTML = newsHTML;
+      
+      // Update counter
+      const counter = document.getElementById('category-counter');
+      const countText = currentFilter === 'all' 
+        ? `Showing all ${newsData.length} news articles`
+        : `Showing ${filteredNews.length} articles in ${currentFilter}`;
+      counter.textContent = countText;
+    }
+
+    // Function to simulate reading an article
+    function readArticle(articleId) {
+      const article = newsData.find(a => a.id === articleId);
+      if (article) {
+        alert(`Opening: ${article.title}\n\n${article.excerpt}\n\n(This is a demo - full article would open in a real application)`);
+      }
+    }
+
+    // Simulate loading and render content
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('news-content').style.display = 'block';
+        renderNews();
+      }, 1500);
+    });
+
+    // Add smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Add intersection observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationDelay = Math.random() * 0.3 + 's';
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, observerOptions);
+
+    // Observe news cards when they're created
+    setTimeout(() => {
+      document.querySelectorAll('.news-card').forEach(card => {
+        observer.observe(card);
+      });
+    }, 2000);
+  </script>
+</body>
+</html>

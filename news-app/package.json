@@ -1,0 +1,16 @@
+{
+  "name": "news-app",
+  "version": "1.0.0",
+  "description": "A beautiful Angular-inspired news webapp",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "npx http-server src -p 4200 -o",
+    "serve": "npx http-server src -p 4200"
+  },
+  "keywords": ["news", "webapp", "angular", "frontend"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
